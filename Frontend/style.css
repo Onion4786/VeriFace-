@@ -1,0 +1,325 @@
+/* Apply box sizing and font to all elements */
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Page background and default text color */
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+}
+
+/* Main container */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Main heading */
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* Small description under heading */
+.subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* Card layout for each section */
+.card {
+  background: white;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Remove extra top space from section headings */
+h2 {
+  margin-top: 0;
+}
+
+/* Camera wrapper */
+.camera-box {
+  margin-top: 15px;
+}
+
+/* Video and canvas styling */
+video,
+canvas {
+  width: 100%;
+  max-height: 320px;
+  background: #111;
+  border-radius: 10px;
+  display: none;
+}
+
+/* Image preview styling */
+.preview {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 10px;
+  display: none;
+  border: 1px solid #ddd;
+  background: #fafafa;
+}
+
+/* General button style */
+button {
+  padding: 12px 18px;
+  border: none;
+  margin: 10px 5px 0 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+}
+
+/* Button hover effect */
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Stop camera button */
+#stopCamera {
+  background: #dc2626;
+}
+
+#stopCamera:hover {
+  background: #b91c1c;
+}
+
+/* Main verify button */
+.verify-btn {
+  width: 100%;
+  background: #16a34a;
+  font-size: 17px;
+  margin-top: 10px;
+}
+
+.verify-btn:hover {
+  background: #15803d;
+}
+
+/* OR text between camera and upload */
+.or-text {
+  text-align: center;
+  font-weight: bold;
+  margin: 18px 0;
+  color: #555;
+}
+
+/* Form labels */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* File input design */
+input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed #aaa;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+/* Result box */
+.result {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  display: none;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Success message */
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Error message */
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Warning message */
+.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.verification-summary {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+}
+
+.verification-summary[hidden] {
+  display: none;
+}
+
+.summary-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.summary-label {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.summary-header h2 {
+  margin: 5px 0 0;
+}
+
+.summary-badge {
+  min-width: 82px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.summary-badge.verified {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.summary-badge.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.summary-message {
+  margin: 16px 0;
+  color: #374151;
+}
+
+.summary-grid,
+.field-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.summary-item,
+.field-check {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.summary-item span,
+.field-check span {
+  display: block;
+  margin-bottom: 6px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.field-results {
+  margin-top: 18px;
+}
+
+.field-results h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.field-check.matched strong {
+  color: #166534;
+}
+
+.field-check.unmatched strong {
+  color: #991b1b;
+}
+
+.records-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 15px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.records-link:hover {
+  background: #1d4ed8;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background: white;
+  color: #222;
+  font-size: 15px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #2563eb;
+  outline: 2px solid rgba(37, 99, 235, 0.15);
+}
+
+@media (max-width: 600px) {
+  .form-grid,
+  .summary-grid,
+  .field-check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-header {
+    display: grid;
+  }
+}

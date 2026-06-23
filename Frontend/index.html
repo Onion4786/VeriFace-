@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Veriface</title>
+
+  <!-- Link external CSS file -->
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  
+  <main class="container">
+
+    <!-- Page heading -->
+    <h1>Veriface</h1>
+    <p class="subtitle">Upload an ID card, review its information, then capture a selfie.</p>
+    
+    <!-- ID card section -->
+    <section class="card">
+      <h2>1. Upload ID Card</h2>
+
+      <!-- ID card upload input -->
+      <label for="idInput">Upload ID Card Image</label>
+      <input type="file" id="idInput" accept="image/*" />
+
+      <!-- ID card preview -->
+      <img id="idPreview" class="preview" alt="ID card preview" />
+    </section>
+
+    <section class="card">
+      <h2>2. Review Personal Information</h2>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="firstName">First Name</label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            autocomplete="given-name"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="surname">Surname</label>
+          <input
+            type="text"
+            id="surname"
+            name="surname"
+            autocomplete="family-name"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="dateOfBirth">Date of Birth</label>
+          <input
+            type="date"
+            id="dateOfBirth"
+            name="dateOfBirth"
+            autocomplete="bday"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Selfie section -->
+    <section class="card">
+      <h2>3. Capture or Upload Selfie</h2>
+
+      <!-- Live camera preview area -->
+      <div class="camera-box">
+        <video id="video" autoplay playsinline></video>
+
+        <!-- Canvas is used to capture a still image from the video -->
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <!-- Camera control buttons -->
+      <button id="startCamera">Open Camera</button>
+      <button id="capturePhoto">Capture Selfie</button>
+      <button id="stopCamera">Stop Camera</button>
+
+      <p class="or-text">OR</p>
+
+      <!-- Selfie upload input -->
+      <label for="selfieInput">Upload Selfie Image</label>
+      <input type="file" id="selfieInput" accept="image/*" />
+
+      <!-- Selfie preview -->
+      <img id="selfiePreview" class="preview" alt="Selfie preview" />
+    </section>
+<!-- Main verification button -->
+    <button id="verifyBtn" class="verify-btn">Verify User</button>
+
+    <!-- Result message will appear here -->
+    <div id="result" class="result"></div>
+
+    <section id="verificationSummary" class="verification-summary" hidden>
+      <div class="summary-header">
+        <div>
+          <span class="summary-label">Verification Result</span>
+          <h2 id="verificationStatus">Pending</h2>
+        </div>
+        <span id="statusBadge" class="summary-badge">Pending</span>
+      </div>
+
+      <p id="verificationMessage" class="summary-message"></p>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span>Face Similarity</span>
+          <strong id="faceSimilarity">-</strong>
+        </div>
+        <div class="summary-item">
+          <span>OCR Confidence</span>
+          <strong id="ocrConfidence">-</strong>
+        </div>
+      </div>
+
+      <div class="field-results">
+        <h3>ID Information Checks</h3>
+        <div id="fieldChecks" class="field-check-grid"></div>
+      </div>
+
+      <a
+        class="records-link"
+        href="http://localhost:5000/dashboard"
+        target="_blank"
+        rel="noopener"
+      >
+        Open All Verification Records
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Link external JavaScript file -->
+  <script src="app.js?v=2"></script>
+</body>
+</html>

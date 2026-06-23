@@ -1,0 +1,19 @@
+# Environment secrets
+.env
+Backend/.env
+
+# Installed dependencies
+node_modules/
+Backend/node_modules/
+
+# Uploaded identity documents and selfies
+Backend/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
